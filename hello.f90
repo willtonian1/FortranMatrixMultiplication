@@ -8,7 +8,6 @@ contains
 		real, allocatable :: A(:,:)
 		integer :: i
 		integer :: y
-		real :: x
 		allocate(A(m,n))
 		
 		
@@ -17,8 +16,7 @@ contains
 		do i = 1, n
 			print *, "Column", i
 			do y = 1, m
-				read(*,*) x
-				A(i,y) = x
+				read(*,*) A(y,i)
 			end do
 		end do				
 		
@@ -31,9 +29,9 @@ contains
 		integer :: i
 		integer :: y
 		
-		do i = 1, size(A,2)
+		do i = 1, size(A,1)
 			print*, ""
-			do y = 1, size(A,1)
+			do y = 1, size(A,2)
 				write(*,'(F6.1)', advance='no') A(i,y)
 			end do
 		end do
@@ -47,6 +45,7 @@ program matrixMultiplication
 	use matrixFuncs
 	implicit none
 	
+	! Define Types
 	integer :: row1
 	integer :: col1 
 	integer :: row2
@@ -89,15 +88,18 @@ program matrixMultiplication
 	
 	! Matrix Input Function
 	matrix1 = matrixInput(row1, col1)
-	matrix2 = matrixInput(row1, col1)
+	matrix2 = matrixInput(row2, col2)
 
+	! Matrix Multiplication
 	do i = 1, row1
 		do u = 1, col2
 			sum = 0
 			do y = 1, col1
-				sum = sum + (matrix1(y,i) * matrix2(u,y))
-			A(i,u) = sum
+			
+				sum = sum + (matrix1(i,y) * matrix2(y,u))
+				
 			end do
+			A(i,u) = sum
 		end do
 	end do
 	
